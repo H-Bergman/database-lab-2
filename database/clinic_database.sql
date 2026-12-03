@@ -90,5 +90,3 @@ INSERT INTO owner (owner_name, owner_phone) VALUES ('Bosse', '070-555 55 55');
 UPDATE pet SET owner_id = LAST_INSERT_ID() WHERE pet_id = 2;
 
 COMMIT;
-
--- 7

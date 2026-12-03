@@ -1,11 +1,11 @@
 ## Part A
 
 ### 1.
-    One repeat is the phone number. The phonenumber is stored on 
-    each visit, so if the same person visist more then once, the 
-    phonenumber is stored anew each time. This leads to the problem 
-    that if a persons phonenumber is ever changed, it would required 
-    that each row for that person to be updated. Incase one of the 
+    One repetition is the phone number. The phone number is stored on 
+    each visit, so if the same person visits more than once, the 
+    phone number is stored again each time. This leads to the problem 
+    that if a person's phone number is ever changed, it would require 
+    that each row for that person to be updated. In case one of the 
     rows are missed, that would lead to 2 different numbers being 
     stored without knowing which one is the correct number.
 
