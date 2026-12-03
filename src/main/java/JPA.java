@@ -17,7 +17,7 @@ public class JPA {
 
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(pConf)) {
             var pets = findAllPets(emf);
-            pets.forEach(System.out::println);
+            pets.forEach(IO::println);
         }
     }
 
