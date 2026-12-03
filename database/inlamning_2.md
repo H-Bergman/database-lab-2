@@ -70,3 +70,19 @@
     +----------+
     |        6 |
     +----------+
+
+### 7.
+    JDBC SQL:
+    SELECT * FROM pet
+
+    JPA SQL: 
+    select
+        p1_0.pet_id,
+        p1_0.pet_name,
+        p1_0.owner_id,
+        p1_0.species 
+    from
+        pet p1_0
+
+    The difference between them is that JDBC uses SELECT * whilst Hibernate/JPA 
+    lists each column and gives the table an alias, in this case the alias is p1_0.
