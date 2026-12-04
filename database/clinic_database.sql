@@ -78,7 +78,7 @@ ADD CONSTRAINT check_fee_not_negative CHECK (fee >= 0);
 
 -- 5
 INSERT INTO visit (visit_date, diagnosis, fee, pet_id) VALUES ('2026-09-12', 'Test', -5, 5);
--- Error message: [HY000][3819] Check constraint 'check_fee_is_positiv' is violated.
+-- Error message: [HY000][3819] Check constraint 'check_fee_not_negative' is violated.
 
 INSERT INTO pet (pet_name, species, owner_id) VALUES ('Åke', 'Hund', 0);
 -- Error message: [23000][1452] Cannot add or update a child row: a foreign key constraint fails (`vetclinic`.`pet`, CONSTRAINT `fk_owner` FOREIGN KEY (`owner_id`) REFERENCES `owner` (`owner_id`))
@@ -90,3 +90,25 @@ INSERT INTO owner (owner_name, owner_phone) VALUES ('Bosse', '070-555 55 55');
 UPDATE pet SET owner_id = LAST_INSERT_ID() WHERE pet_id = 2;
 
 COMMIT;
+
+
+-- 9
+CREATE TABLE species (
+    species_id smallint PRIMARY KEY AUTO_INCREMENT,
+    species_name VARCHAR(255) NOT NULL UNIQUE
+);
+
+INSERT INTO species (species_name) SELECT DISTINCT species FROM pet;
+
+ALTER TABLE pet
+ADD species_id smallint,
+ADD CONSTRAINT fk_species FOREIGN KEY (species_id) REFERENCES species(species_id);
+
+UPDATE pet
+JOIN species ON pet.species = species.species_name
+SET pet.species_id = species.species_id;
+
+SELECT * FROM pet WHERE species_id IS NULL;
+
+ALTER TABLE pet
+DROP COLUMN species;

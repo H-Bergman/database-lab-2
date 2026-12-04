@@ -1,6 +1,4 @@
 import jakarta.persistence.*;
-
-import java.sql.*;
 import java.util.List;
 
 public class JPA {
